@@ -159,9 +159,28 @@ local lint = require("lint")
 lint.linters_by_ft = {
   python = { "pylint" },
   go = { "golangcilint" },
-  yaml = { "yamllint" }, 
+  yaml = { "yamllint" },
   -- terraform = { "tflint" },
 }
+
+-- Prefer a project-local golangci-lint (custom build with module plugins),
+-- falling back to the one on $PATH.
+local golangci_candidates = {
+  "custom-gcl",            -- `golangci-lint custom` default output
+  "bin/golangci-lint",     -- kubebuilder Makefile (custom build when .custom-gcl.yml exists)
+}
+lint.linters.golangcilint.cmd = function()
+  local root = vim.fs.root(0, { ".custom-gcl.yml", ".golangci.yml", ".golangci.yaml", "go.mod" })
+  if root then
+    for _, rel in ipairs(golangci_candidates) do
+      local path = root .. "/" .. rel
+      if vim.fn.executable(path) == 1 then
+        return path
+      end
+    end
+  end
+  return "golangci-lint"
+end
 
 -- Auto-run linters
 vim.api.nvim_create_autocmd({ "BufWritePost", "InsertLeave" }, {
