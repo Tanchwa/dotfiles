@@ -212,3 +212,8 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- setup Arduino IDE
+-- Floating windows (LSP hover, dap widgets, etc.): same background as the
+-- cmp/snippet popup menu, with a thin visible border around it.
+vim.o.winborder = 'rounded'
+vim.api.nvim_set_hl(0, 'NormalFloat', { link = 'Pmenu' })
+vim.api.nvim_set_hl(0, 'FloatBorder', { link = 'GruvboxFg4' })

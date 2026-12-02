@@ -22,6 +22,8 @@ Plug 'github/copilot.vim'
 Plug 'mfussenegger/nvim-lint'
 Plug 'yuukiflow/Arduino-Nvim'
 Plug 'coder/claudecode.nvim'
+" Debugging
+Plug 'mfussenegger/nvim-dap'
 
 " Color theme plugins
 Plug 'joshdick/onedark.vim'
@@ -63,6 +65,7 @@ filetype plugin indent on
 set autoindent
 " to load init.lua defaults for nvim-tree, lualine
 source ~/.config/nvim/myinit.lua
+source ~/.config/nvim/dap.lua
 """"""""""""""""""""""""""""""""""
 """""""""""LUA SNIP SETTINGS """""""""""""""""""
 " press <Tab> to expand or jump in a snippet. These can also be mapped separately
