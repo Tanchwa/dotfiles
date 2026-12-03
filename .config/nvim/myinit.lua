@@ -7,8 +7,6 @@ vim.g.loaded_netrwPlugin = 1
 -- nvim-tree.disable_netrw = false
 -- nvim-tree.hijack_netrw = true
 -- empty setup using defaults
-require("nvim-tree").setup()
-require('lualine').setup()
 
 
 

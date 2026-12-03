@@ -18,7 +18,8 @@ Plug 'hrsh7th/cmp-path'
 Plug 'L3MON4D3/LuaSnip', {'tag': 'v2.*', 'do': 'make install_jsregexp'}
 Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
 Plug 'folke/trouble.nvim'
-Plug 'github/copilot.vim'
+" Plug 'github/copilot.vim'
+Plug 'milanglacier/minuet-ai.nvim'
 Plug 'mfussenegger/nvim-lint'
 Plug 'yuukiflow/Arduino-Nvim'
 Plug 'coder/claudecode.nvim'
@@ -65,7 +66,9 @@ filetype plugin indent on
 set autoindent
 " to load init.lua defaults for nvim-tree, lualine
 source ~/.config/nvim/myinit.lua
-source ~/.config/nvim/dap.lua
+for f in split(globpath('~/.config/nvim/lua/config', '*.lua'), '\n')
+        execute 'source' f
+endfor
 """"""""""""""""""""""""""""""""""
 """""""""""LUA SNIP SETTINGS """""""""""""""""""
 " press <Tab> to expand or jump in a snippet. These can also be mapped separately
