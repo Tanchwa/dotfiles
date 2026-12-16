@@ -6,6 +6,7 @@ export ZSH="$HOME/.oh-my-zsh"
 # Set gopath and other bins
 export PATH=$PATH:$HOME/go/bin:$HOME/.local/bin:$HOME/bin
 
+autoload -Uz compinit && compinit
 fastfetch
 
 # Set name of the theme to load --- if set to "random", it will
@@ -15,7 +16,6 @@ fastfetch
 #ZSH_THEME="gnzh"
 ZSH_THEME="powerlevel9k/powerlevel9k"
 POWERLEVEL9K_MODE="nerdfont-matched"
-
 
 if cat /etc/*-release | grep "fedora" -iq;
 then
@@ -140,7 +140,7 @@ POWERLEVEL9K_TIME_FOREGROUND=235
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git terraform python virtualenv macos git-prompt kube-ps1)
+plugins=(git zsh-autosuggestions terraform python virtualenv macos git-prompt kube-ps1)
 
 
 source $ZSH/oh-my-zsh.sh
