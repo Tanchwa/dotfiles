@@ -8,6 +8,9 @@ export PATH=$PATH:$HOME/go/bin:$HOME/.local/bin:$HOME/bin
 
 fpath=($HOME/.zsh/completions $fpath)
 autoload -Uz compinit && compinit
+ZSH_AUTOSUGGEST_ACCEPT_WIDGETS=("${(@)ZSH_AUTOSUGGEST_ACCEPT_WIDGETS:#forward-char}")
+bindkey '^[[27;5;9~' autosuggest-accept
+
 fastfetch
 
 # Set name of the theme to load --- if set to "random", it will
