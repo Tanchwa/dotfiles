@@ -4,7 +4,7 @@
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 # Set gopath and other bins
-export PATH=$PATH:$HOME/go/bin:$HOME/.local/bin:$HOME/bin
+export PATH=$PATH:$HOME/go/bin:$HOME/.local/bin:$HOME/bin:$HOME/.dotnet/tools
 
 fpath=($HOME/.zsh/completions $fpath)
 autoload -Uz compinit && compinit

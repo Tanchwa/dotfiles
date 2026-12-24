@@ -145,7 +145,7 @@ vim.diagnostic.config({
     capabilities = capabilities,
   })
 
-  -- Per-server overrides live in lsp/<name>.lua; the rest use lspconfig defaults.
+  -- Custom servers live in lsp/<name>.lua; nvim-lspconfig overrides live in after/lsp/<name>.lua.
   vim.lsp.enable({
     'yaml_lsp',
     'terraformls',
