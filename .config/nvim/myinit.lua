@@ -12,6 +12,7 @@ vim.g.loaded_netrwPlugin = 1
 
 -- config for completion ---
 local cmp = require'cmp'
+local luasnip = require'luasnip'
 
   cmp.setup({
     snippet = {
@@ -94,12 +95,15 @@ local cmp = require'cmp'
 
 -- Set up lspconfig.
 --
--- This ensures hover, goto, etc. work for all LSPs
-local on_attach = function(client, bufnr)
-  local opts = { noremap=true, silent=true, buffer=bufnr }
-  vim.keymap.set('n', 'K', vim.lsp.buf.hover, opts)
-  vim.keymap.set('n', 'gd', vim.lsp.buf.definition, opts)
-end
+-- Use LspAttach so buffer keymaps apply to every server (even servers like
+-- roslyn_ls that define their own on_attach in nvim-lspconfig).
+vim.api.nvim_create_autocmd('LspAttach', {
+  callback = function(ev)
+    local opts = { noremap = true, silent = true, buffer = ev.buf }
+    vim.keymap.set('n', 'K', vim.lsp.buf.hover, opts)
+    vim.keymap.set('n', 'gd', vim.lsp.buf.definition, opts)
+  end,
+})
 
 -- Make diagnostics visible
 vim.diagnostic.config({
@@ -139,7 +143,6 @@ vim.diagnostic.config({
   -- Replace <YOUR_LSP_SERVER> with each lsp server you've enabled.
   vim.lsp.config("*", {
     capabilities = capabilities,
-    on_attach = on_attach
   })
 
   -- Per-server overrides live in lsp/<name>.lua; the rest use lspconfig defaults.
@@ -149,6 +152,7 @@ vim.diagnostic.config({
     'tflint',
     'pylsp',
     'gopls',
+    'roslyn_ls',
   })
 
 -- setup generic linter
