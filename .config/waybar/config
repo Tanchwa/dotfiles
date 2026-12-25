@@ -7,9 +7,9 @@
     // "custom/gpu",  "custom/weather","sway/window", "custom/gpu",  "custom/media",  
     // Choose the order of the modules
 
-    "modules-left": ["clock#time", "clock#date", "hyprland/language", "custom/arrow1", "battery", "custom/arrow2", "idle_inhibitor", "custom/arrow3",  "custom/playerctl"],
-    "modules-center": ["custom/arrow4", "hyprland/workspaces#rw", "custom/arrow5"],
-    "modules-right": ["custom/arrow6", "custom/cpugovernor", "custom/arrow7",  "temperature", "cpu", "custom/gpu", "custom/arrow8", "network", "bluetooth", "pulseaudio", "tray"],
+    "modules-left": ["clock#time", "clock#date", "hyprland/language", "custom/arrow1", "battery", "custom/arrow2", "idle_inhibitor", "custom/arrow3",  "custom/playerctl", "cffi/smoothbox#left"],
+    "modules-center": ["custom/arrow4", "cffi/smoothbox", "hyprland/workspaces#rw", "custom/arrow5"],
+    "modules-right": ["custom/arrow6", "custom/cpugovernor", "custom/arrow7",  "temperature", "cpu", "custom/gpu", "custom/arrow8", "network", "bluetooth", "pulseaudio", "tray", "cffi/smoothbox#right"],
     
     // Modules configuration
     "battery": {
@@ -32,6 +32,25 @@
           "9": "九",
           "10": "十"
         } 
+    },
+    // Wraps the workspaces module and eases the whole block's width on change.
+    // Source + Makefile: ~/.config/waybar/cffi/smoothbox/
+    "cffi/smoothbox": {
+        "module_path": "/home/tanchwa/.config/waybar/cffi/smoothbox/libsmoothbox.so",
+        "target": "workspaces",
+        "target-class": "rw",
+        "duration": 350
+    },
+    // Same plugin, but wraps every module in its list in its own animated box
+    "cffi/smoothbox#left": {
+        "module_path": "/home/tanchwa/.config/waybar/cffi/smoothbox/libsmoothbox.so",
+        "wrap-siblings": true,
+        "duration": 350
+    },
+    "cffi/smoothbox#right": {
+        "module_path": "/home/tanchwa/.config/waybar/cffi/smoothbox/libsmoothbox.so",
+        "wrap-siblings": true,
+        "duration": 350
     },
         // NUMBERS and ICONS style with window rewrite 
     "hyprland/workspaces#rw": {
@@ -308,7 +327,7 @@
     },
 
     "custom/arrow4": {
-        "format": " ",
+        "format": " ",
         "tooltip": false
     },
 

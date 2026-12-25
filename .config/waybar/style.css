@@ -22,6 +22,22 @@
 }
 
 
+/* New workspace buttons expand from nothing: shrinking the font collapses the
+ * label's width, padding collapses the sides. Values must match the static
+ * #workspaces button / #waybar rules below. */
+@keyframes ws-expand {
+    from {
+        font-size: 0.1pt;
+        padding: 0em 0em;
+        opacity: 0;
+    }
+    to {
+        font-size: 8.5pt;
+        padding: 0em 1.2em;
+        opacity: 1;
+    }
+}
+
 /* -----------------------------------------------------------------------------
  * Styles
  * -------------------------------------------------------------------------- */
@@ -297,6 +313,11 @@
     font-size: 0.9em;
 }
 /* Workspaces stuff */
+/* Animated wrapper around the workspaces (cffi/smoothbox). Its background
+ * fills the gap while the block shrinks back after a workspace/window closes. */
+#smooth-workspaces {
+    background: @font_gruv_normal;
+}
 #workspaces {
 }
 #workspaces button {
@@ -304,6 +325,12 @@
     padding: 0em 1.2em;
     color: @font_dark_alternative;
     min-width: 0em;
+    /* Grow in from zero width whenever a new workspace button is created */
+    animation-name: ws-expand;
+    animation-duration: 350ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); /* ease-out-quint */
+    animation-iteration-count: 1;
+    animation-fill-mode: backwards; /* hand control back to the static rules when done */
 }
 #workspaces button.focused {
     font-weight: bolder; /* Somewhy the bar-wide setting is ignored*/
